@@ -3,8 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>if (location.protocol === 'http:' && location.hostname === 're-tail.it') location.replace('https://re-tail.it' + location.pathname + location.search + location.hash);</script>
-<script src="zoom.js"></script>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Informativa privacy — Re·Tail</title>
 <meta name="description" content="Come Re·Tail tratta i dati personali di chi usa l'app e il sito.">
 <link rel="canonical" href="https://re-tail.it/privacy.html">
@@ -14,33 +13,45 @@
 <meta property="og:url" content="https://re-tail.it/privacy.html">
 <meta property="og:title" content="Informativa privacy — Re·Tail">
 <meta property="og:description" content="Come Re·Tail tratta i dati personali di chi usa l'app e il sito.">
-<meta property="og:image" content="https://re-tail.it/media/og-image.jpg">
+<meta property="og:image" content="https://re-tail.it/home/anteprima.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Re·Tail: la moda locale, a portata di mano.">
+<meta property="og:image:alt" content="Cerco un abito a fiori, taglia 42, vicino a me.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#D9EBE1">
-<link rel="icon" href="re-icon-64.png">
+<meta name="theme-color" content="#DCEFE5">
+<link rel="icon" type="image/png" sizes="64x64" href="re-icon-64.png">
 <link rel="apple-touch-icon" href="re-icon-180.png">
 <link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="home/stile.css">
+<link rel="stylesheet" href="home/pagine.css">
 </head>
-<body>
-<header class="doc-head">
-  <div class="topbar"><div class="wrap"><a class="logo" href="./"><img src="brand/re-logo-sm.webp" alt="Re·Tail" width="260" height="127"></a><a class="back" href="./">← Home</a></div></div>
-  <div class="wrap">
-    <span class="eyebrow">Legale</span>
-    <h1>Informativa<br>privacy</h1>
-    <p>Aggiornata il 30 novembre 2026 · Regolamento (UE) 2016/679 (GDPR)</p>
-  </div>
+<body class="leggi">
+<a class="salta" href="#testo">Vai al testo</a>
+<header class="testa">
+  <a class="logo" href="./" aria-label="Re·Tail, home"><img src="brand/re-logo-sticker-sm.webp" alt="Re·Tail" width="290" height="154"></a>
+  <nav class="menu" aria-label="Documenti"><a href="privacy.html" aria-current="page">Privacy</a><a href="termini.html">Termini</a><a href="termini-negozi.html">Termini per i negozi</a></nav>
+  <a class="entra" href="./">Torna al sito</a>
 </header>
 
-<main class="doc">
-  <div class="wrap">
-    <nav class="toc" aria-label="Indice">
-      <a href="#titolare">Titolare</a><a href="#dati">Quali dati</a><a href="#finalita">Perché li usiamo</a><a href="#condivisione">Con chi li condividiamo</a><a href="#conservazione">Per quanto tempo</a><a href="#negozi">Chi lavora nei negozi</a><a href="#diritti">I tuoi diritti</a><a href="#sito">Questo sito</a><a href="#modifiche">Modifiche</a>
-    </nav>
-    <article>
+<main>
+<div class="inizio">
+  <h1 class="detto"><span class="riga">Informativa</span><span class="riga">privacy<i class="punto"></i></span></h1>
+  <p class="testo">Regolamento (UE) 2016/679 (GDPR)</p>
+  <div class="appesa"><svg viewBox="0 0 40 70" aria-hidden="true"><path d="M18 1C9 20 13 44 19 66M22 1C31 20 27 44 21 66" fill="none" stroke="#0F2226" stroke-width="1.5"/></svg><div class="carta"><i></i><small>Aggiornata il</small><b>30</b><strong>novembre 2026</strong></div><i class="pomo"></i></div>
+</div>
+<div class="lettura" id="testo">
+  <nav class="indice" aria-label="Indice">
+    <a href="#titolare">Titolare</a>
+    <a href="#dati">Quali dati</a>
+    <a href="#finalita">Perché li usiamo</a>
+    <a href="#condivisione">Con chi li condividiamo</a>
+    <a href="#conservazione">Per quanto tempo</a>
+    <a href="#negozi">Chi lavora nei negozi</a>
+    <a href="#diritti">I tuoi diritti</a>
+    <a href="#sito">Questo sito</a>
+    <a href="#modifiche">Modifiche</a>
+  </nav>
+  <article>
       <section id="titolare">
         <h2>Titolare del trattamento</h2>
         <p>Il titolare del trattamento è Fabio Di Giovanni, Andria (BT). Per qualsiasi richiesta sui tuoi dati scrivi a <a href="mailto:info@re-tail.it">info@re-tail.it</a>.</p>
@@ -108,13 +119,13 @@
         <p>Se cambiamo questa informativa aggiorniamo la data in alto e, per le modifiche importanti, ti avvisiamo nell'app.</p>
       </section>
     </article>
-  </div>
+</div>
 </main>
 
-<footer>
-  <div class="wrap">
-    <div class="legal" style="margin-top:0;border-top:0;padding-top:0"><span>© 2026 Re·Tail</span><span><a href="./">Home</a> · <a href="termini.html">Termini di servizio</a> · <a href="termini-negozi.html">Termini per i negozi</a></span></div>
-  </div>
+<footer class="piede">
+  <a class="marchio" href="./" aria-label="Re·Tail, torna al sito"><img src="home/img/ogg/re.webp" alt="" width="720" height="350" loading="lazy"><i class="punto"></i></a>
+  <nav aria-label="Altre pagine"><a href="./">Home</a><a href="https://app.re-tail.it">Apri Re·Tail</a><a href="https://negozi.re-tail.it">Area negozi</a><a href="termini.html">Termini</a><a href="termini-negozi.html">Termini per i negozi</a><a href="mailto:info@re-tail.it">info@re-tail.it</a></nav>
+  <p>© 2026 Re·Tail</p>
 </footer>
 </body>
 </html>
