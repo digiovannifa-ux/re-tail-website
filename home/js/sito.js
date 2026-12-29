@@ -16,7 +16,7 @@ const palco = $('.palco'), pagina = $('main'), palla = $('#palla'), testa = $('.
 const SEDI = [[palla, pagina], [$('#palla-p'), palco], [$('#palla-s'), $('.strada')]]; // the ball rests on what it touches: the page, the stage, the street
 const SCENE = $$('.storia>section').map((s) => s.id), punti = $$('.punto'), detti = punti.map((p) => p.closest('section,footer')); // every sentence ends with the ball
 const TEMI = { niente: 3, app: 1, dove: 2, via: 4 }; // the scenes that do not show the piece borrow the colours of another one
-const pill = (c) => $(`[data-cosa=${c}]`), testo = (s, t) => $$(s).forEach((e) => { e.textContent = t; });
+const pill = (c) => $(`[data-cosa=${c}]`), testo = (s, t) => $$(s).forEach((e) => { if (!e.closest('.strappato')) e.textContent = t; }); // the receipt that falls keeps its own words
 const carica = (...nomi) => nomi.forEach((n) => $$(`[data-per="${n}"]`).forEach((i) => { i.src = i.dataset.src; i.removeAttribute('data-per'); })); // the pictures of a scene come when it is near
 
 // ---------- what the reader has chosen ----------
@@ -227,7 +227,7 @@ function strappa(basta) {
   if (FERMO) return;
   const e = carta.el, c = e.cloneNode(true), da = $('.timbro', e), a = $('.timbro', c), t = e.style.transform;
   if (da.width) a.getContext('2d').drawImage(da, 0, 0);
-  e.after(c); c.animate([{ transform: t }, { transform: `translate(${g.kx + 5 * REM}px,${g.ky + H}px) rotate(.42rad) scale(${carta.k})` }], { duration: 760, easing: 'cubic-bezier(.5,0,.9,.6)' }).onfinish = () => c.remove();
+  c.classList.add('strappato'); e.after(c); c.animate([{ transform: t }, { transform: `translate(${g.kx + 5 * REM}px,${g.ky + H}px) rotate(.42rad) scale(${carta.k})` }], { duration: 760, easing: 'cubic-bezier(.5,0,.9,.6)' }).onfinish = () => c.remove();
   if (!basta) stampa(260);
 }
 
