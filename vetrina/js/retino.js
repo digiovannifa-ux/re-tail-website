@@ -1,4 +1,4 @@
-// The pink wall: columns of pieces printed in dots, that slide in opposite directions. A lens gives them their colours back:
+// The pink wall: columns of pieces printed in dots, that drift slowly in opposite directions. A lens gives them their colours back:
 // it follows the pointer or the finger, and wanders by itself when nobody moves it.
 import { CAPI } from './dati.js';
 import { src } from './capo.js';
@@ -28,7 +28,7 @@ export function retino({ $, FERMO, ciclo }) {
   function giro(f) { // every piece in sight
     const n = foto.length;
     for (let c = 0; c < m.col; c++) {
-      const verso = c % 2 ? -1 : 1, s = m.t * 16 * verso + m.scorri * verso, k0 = Math.floor(s / m.ch), y0 = s - k0 * m.ch;
+      const verso = c % 2 ? -1 : 1, s = m.t * 6 * verso, k0 = Math.floor(s / m.ch), y0 = s - k0 * m.ch;
       for (let j = -1; j * m.ch < m.H + m.ch; j++) { const q = ((((j - k0) * 2 + c * 5) % n) + n) % n, p = punti[q]; f(p, (c + 0.5) * m.cw - p.w / 2, y0 + (j + 0.5) * m.ch - p.h / 2); }
     }
   }
@@ -42,11 +42,10 @@ export function retino({ $, FERMO, ciclo }) {
     cx.beginPath(); cx.arc(m.x, m.y, r, 0, 7); cx.lineWidth = Math.max(5, r * 0.055); cx.strokeStyle = '#fff'; cx.stroke();
     const a = 0.8, b = r * 0.17; if (palla.complete) cx.drawImage(palla, m.x + Math.cos(a) * r - b, m.y + Math.sin(a) * r - b, 2 * b, 2 * b);
   }
-  m.scorri = 0;
   ciclo.aggiungi((dt) => {
     if (!m.vista || FERMO) return false;
-    m.t += dt; m.dito = Math.max(0, m.dito - dt); const q = casa.getBoundingClientRect(); m.scorri = -q.top * 0.12;
-    const u = m.t * 0.42, largo = m.W > m.H, tx = m.dito ? m.vx : m.W * (0.5 + (largo ? 0.4 : 0.32) * Math.cos(u)), ty = m.dito ? m.vy : m.H * (0.53 + (largo ? 0.27 : 0.33) * Math.sin(u * (largo ? 1.7 : 1)));
+    m.t += dt; m.dito = Math.max(0, m.dito - dt); 
+    const u = m.t * 0.16, largo = m.W > m.H, tx = m.dito ? m.vx : m.W * (0.5 + (largo ? 0.4 : 0.32) * Math.cos(u)), ty = m.dito ? m.vy : m.H * (0.53 + (largo ? 0.27 : 0.33) * Math.sin(u * (largo ? 1.7 : 1)));
     const f = Math.min(1, dt * (m.dito ? 12 : 2.2)); m.x += (tx - m.x) * f; m.y += (ty - m.y) * f; m.r += (1 - m.r) * Math.min(1, dt * 4);
     disegna(); return true;
   });
@@ -61,6 +60,6 @@ export function retino({ $, FERMO, ciclo }) {
   for (const n of [...t.childNodes]) n.replaceWith(...n.textContent.split(/(\s+)/).filter(Boolean).map((w) => { if (!w.trim()) return ' '; const s = document.createElement('span'); s.className = 'p' + (n.nodeName === 'B' ? ' g' : ''); s.textContent = w; nodi.push(s); return s; }));
   return {
     misura,
-    scorri() { const r = casa.getBoundingClientRect(), p = Math.max(0, Math.min(1, (innerHeight * 0.35 - r.top) / (r.height - innerHeight * 0.75))), n = FERMO ? 99 : Math.round(p * 1.5 * nodi.length); nodi.forEach((e, i) => e.classList.toggle('on', i < n)); poi.classList.toggle('on', FERMO || p > 0.68); },
+    scorri() { const r = casa.getBoundingClientRect(), p = Math.max(0, Math.min(1, (innerHeight * 0.35 - r.top) / (r.height - innerHeight * 0.75))), n = FERMO ? 99 : Math.round(p * 1.35 * nodi.length); nodi.forEach((e, i) => e.classList.toggle('on', i < n)); poi.classList.toggle('on', FERMO || p > 0.68); },
   };
 }

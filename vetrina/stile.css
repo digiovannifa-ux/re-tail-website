@@ -36,7 +36,8 @@ em{font-style:normal;color:var(--em500)}
 .btn.bordo.chiaro{border-color:rgba(255,255,255,.55);color:#fff;background:rgba(255,255,255,.06)}
 @media (hover:hover){.btn:hover{transform:translateY(-.15rem)}.btn.bordo:hover{background:var(--ink);color:#fff}.btn.bordo.chiaro:hover{background:#fff;color:var(--pine)}}
 .v{position:relative}
-.js .sale{opacity:0;transform:translateY(2.4rem);transition:opacity .8s var(--ease),transform 1s var(--ease);transition-delay:calc(var(--d,0)*90ms)}
+main{transition:opacity .25s ease}main.va-via{opacity:0}main :focus:not(:focus-visible){outline:none}
+.js .sale{opacity:0;transform:translateY(1rem);transition:opacity .9s var(--ease),transform 1.1s var(--ease);transition-delay:calc(var(--d,0)*90ms)}
 .js .sale.vista{opacity:1;transform:none}
 
 /* the banner */
@@ -172,7 +173,7 @@ em{font-style:normal;color:var(--em500)}
 .nastro span:nth-child(even) i{background:var(--pink-soft)}
 
 /* 01 */
-.manifesto{position:relative;height:210vh;height:210svh;background:var(--pink-soft)}
+.manifesto{position:relative;height:250vh;height:250svh;background:var(--pink-soft)}
 .manifesto .fermo{position:sticky;top:0;height:100vh;height:100svh;min-height:34rem;overflow:hidden;display:grid;place-items:center;padding-top:var(--tb)}
 .retino{position:absolute;inset:0;width:100%;height:100%}
 .dice{position:relative;width:min(72rem,92%);text-align:center;pointer-events:none}
@@ -223,7 +224,7 @@ em{font-style:normal;color:var(--em500)}
 #vendo{position:absolute;top:0}
 .bottega .eye,.bottega em{color:var(--em400)}
 .bottega .sotto{color:rgba(255,255,255,.72)}
-.viaggio{position:relative;height:270vh;height:270svh}
+.viaggio{position:relative;height:500vh;height:500svh}
 .viaggio .fermo{position:sticky;top:0;height:100vh;height:100svh;min-height:44rem;max-width:82rem;margin:0 auto;padding:calc(var(--tb) + 2.2rem) var(--bordo) 2.2rem;display:grid;grid-template-columns:minmax(0,1fr) 46%;gap:12.5rem;align-items:center}
 .specchio .fermo{grid-template-columns:46% minmax(0,1fr)}
 .specchio .passi{order:2}
@@ -240,20 +241,19 @@ em{font-style:normal;color:var(--em500)}
 .bottega .passi .d{color:rgba(255,255,255,.78)}
 .passi .on .d{max-height:7rem;opacity:1;margin-top:.45rem}
 .filo{position:absolute;left:1.2rem;top:1.8rem;bottom:1.8rem;width:0;border-left:2px dotted currentColor;opacity:.35}
-.biglia{position:absolute;left:0;top:0;z-index:2;width:2.4rem;height:2.4rem;border-radius:50%;box-shadow:0 .7rem 1.2rem -.3rem rgba(15,34,38,.5);transform:translateY(var(--by,.62rem));transition:transform .75s var(--molla)}
+.biglia{position:absolute;left:0;top:0;z-index:2;width:2.4rem;height:2.4rem;border-radius:50%;box-shadow:0 .7rem 1.2rem -.3rem rgba(15,34,38,.5);transform:translateY(var(--by,.62rem));transition:transform .9s var(--ease)}
 .punti{display:none}
 .quadro{position:relative;height:100%;max-height:50rem;min-height:34rem;align-self:center}
 .poster{position:absolute;inset:0;border-radius:2rem;overflow:hidden;background:var(--em600);isolation:isolate;transform:translateZ(0);container-type:inline-size}
-.lastra{position:absolute;inset:0;clip-path:circle(0 at var(--cx,30%) 60%);visibility:hidden;transition:clip-path .9s cubic-bezier(.6,0,.2,1),visibility 0s .9s}
-.lastra.on{clip-path:circle(140% at var(--cx,30%) 60%);visibility:visible;z-index:2;transition:clip-path .9s cubic-bezier(.6,0,.2,1),visibility 0s}
-.lastra.era{clip-path:circle(140% at var(--cx,30%) 60%);visibility:visible;z-index:1}
-.specchio .lastra{--cx:70%}
+.lastra{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 0s 1.1s,visibility 0s 1.1s}
+.lastra.on{opacity:1;visibility:visible;z-index:2;transition:opacity 1.1s ease,visibility 0s}
+.lastra.era{z-index:1}
 .lastra video{width:100%;height:100%;object-fit:cover}
 .lastra::after{content:'';position:absolute;inset:0;background:radial-gradient(circle,rgba(15,34,38,.5) 22%,transparent 24%) 0 0/.36rem .36rem,linear-gradient(rgba(15,34,38,.42),transparent 34%,transparent 62%,rgba(15,34,38,.5));mix-blend-mode:multiply;opacity:.55}
 .par{position:absolute;right:5cqw;z-index:3;overflow:hidden;padding:0 .3em .1em;margin:0 -.3em;font:800 10.4cqw/1.04 Poppins,sans-serif;letter-spacing:-.055em;text-transform:uppercase;white-space:nowrap;color:#fff}
 .specchio .par{right:auto;left:5cqw}
-.par i{display:block;font-style:normal;transform:translateY(110%);transition:transform .8s var(--ease)}
-.lastra.on .par i{transform:none;transition-delay:.35s}
+.par i{display:block;font-style:normal;transform:translateY(12%);opacity:0;transition:opacity .4s,transform 1.1s var(--ease)}
+.lastra.on .par i{transform:none;opacity:1;transition:opacity .9s .4s,transform 1.1s var(--ease) .4s}
 .par.su{top:4.5cqw}
 .par.giu{bottom:4.5cqw;color:#FFB3DA}
 .lastra:nth-child(even) .par.giu{color:#9FF0C4}
@@ -263,9 +263,8 @@ em{font-style:normal;color:var(--em500)}
 .specchio .prova{left:auto;right:0;translate:50% 0;rotate:5deg}
 .prova.via-p{opacity:0;scale:.6}
 /* the screens */
-.sc{position:absolute;inset:0;background:var(--paper);transform:translateX(100%);visibility:hidden;transition:transform .6s var(--ease),visibility 0s .6s}
-.sc.su{transform:none;visibility:visible;z-index:2;transition:transform .6s var(--ease),visibility 0s}
-.sc.prima{transform:translateX(-30%)}
+.sc{position:absolute;inset:0;background:var(--paper);opacity:0;visibility:hidden;transition:opacity 0s .7s,visibility 0s .7s}
+.sc.su{opacity:1;visibility:visible;z-index:2;transition:opacity .7s ease,visibility 0s}
 .cartina{position:absolute;inset:0 0 34%;overflow:hidden;background:var(--mint100)}
 .cartina>img:first-child{position:absolute;height:128%;width:auto;max-width:none;left:50%;top:-22%;transform:translateX(-46%)}
 .giro{position:absolute;left:50%;top:62%;width:calc(var(--km,2)*9em + 8em);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:rgba(227,10,69,.1);border:.2em solid rgba(227,10,69,.55);transition:width .5s var(--ease)}
@@ -510,7 +509,7 @@ html{font-size:clamp(12.5px,min(4.1vw,2.36vh),30px);font-size:clamp(12.5px,min(4
 .mano{height:21rem}
 .ricerca{position:relative;right:auto;top:auto;order:3;width:calc(100% - 2.2rem);margin-top:1.4rem;padding:1rem}
 /* the pink wall */
-.manifesto{height:190vh;height:190svh}
+.manifesto{height:230vh;height:230svh}
 .parole{font-size:3.05rem}
 .poi{font-size:1.1875rem;margin-top:1.4rem;max-width:20rem}
 .dice{width:21.4rem}
@@ -529,7 +528,7 @@ html{font-size:clamp(12.5px,min(4.1vw,2.36vh),30px);font-size:clamp(12.5px,min(4
 /* the five steps: a film behind the phone, and the words under it */
 .come{padding:5.5rem 0}
 .bottega{padding:5.5rem 0 5rem}
-.viaggio{height:300vh;height:300svh;margin-top:1.8rem}
+.viaggio{height:475vh;height:475svh;margin-top:1.8rem}
 /* z-index: a block that stays still and is as big as the screen, at zero or above, looks like a bar to Safari on the iPhone, that paints a strip of its colour under the page */
 .manifesto,.viaggio{isolation:isolate}.manifesto .fermo,.viaggio .fermo{z-index:-1}
 .viaggio .fermo{min-height:38rem;padding:calc(var(--tb) + .6rem) .75rem 1rem;display:flex;flex-direction:column;gap:0}

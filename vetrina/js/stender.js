@@ -41,10 +41,10 @@ export function stender({ $, $$, FERMO, ciclo }) {
   ciclo.aggiungi((dt) => {
     if (!m.vista) return false;
     const v0 = m.v;
-    if (m.tira) { const nv = (m.tira.x - m.x) / Math.max(dt, 0.008); m.x = m.tira.x; m.v = m.v * 0.6 + nv * 0.4; } else { m.v += ((m.verso - m.x) * 34 - m.v * 10.5) * dt; m.x += m.v * dt; }
+    if (m.tira) { const nv = (m.tira.x - m.x) / Math.max(dt, 0.008); m.x = m.tira.x; m.v = m.v * 0.6 + nv * 0.4; } else { m.v += ((m.verso - m.x) * 16 - m.v * 7.8) * dt; m.x += m.v * dt; }
     const acc = Math.max(-560, Math.min(560, (m.v - v0) / Math.max(dt, 0.008) / m.REM));
     let vivo = !!m.tira || Math.abs(m.verso - m.x) > 0.3 || Math.abs(m.v) > 2;
-    const g = -3 + Math.min(1, scrollY / innerHeight) * 7; if (Math.abs(g - m.giro) > 0.02) { m.giro += (g - m.giro) * Math.min(1, dt * 8); vivo = true; }
+    const g = -3 + Math.min(1, scrollY / innerHeight) * 3; if (Math.abs(g - m.giro) > 0.02) { m.giro += (g - m.giro) * Math.min(1, dt * 8); vivo = true; }
     for (const p of capi) {
       p.w += (-p.a * p.f * p.f - p.w * 1.5 + acc * 0.55 * (p.f / 5)) * dt; p.w = Math.max(-150, Math.min(150, p.w)); p.a = Math.max(-24, Math.min(24, p.a + p.w * dt));
       if (Math.abs(p.a) > 0.04 || Math.abs(p.w) > 0.2) vivo = true; else p.a = p.w = 0;
@@ -86,7 +86,7 @@ export function stender({ $, $$, FERMO, ciclo }) {
   tel.addEventListener('click', (e) => { const b = e.target.closest('[data-t]'); if (b) { tocca(); cambia({ taglia: +b.dataset.t }); } });
   ascolta((s, n) => { risponde(); if ('capo' in n && !m.vista) { m.x = m.verso = s.capo * m.passo; m.v = 0; metti(); } });
   new IntersectionObserver((l) => { const e = l[l.length - 1]; m.vista = e.isIntersecting; if (m.vista) ciclo.sveglia(); }).observe(casa);
-  if (!FERMO) setInterval(() => { if (m.libero && m.vista && !document.hidden && scrollY < innerHeight * 0.4) vai((vicino() + 1) % N); }, 4300);
+  if (!FERMO) setInterval(() => { if (m.libero && m.vista && !document.hidden && scrollY < innerHeight * 0.4) vai((vicino() + 1) % N); }, 6500);
   veste(); risponde();
-  return { veste, scossa: (v) => { if (!m.vista) return; for (const p of capi) p.w += v * (0.7 + (p.i % 3) * 0.2); ciclo.sveglia(); } };
+  return { veste };
 }

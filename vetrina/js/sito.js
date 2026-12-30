@@ -35,13 +35,12 @@ $$('.lastra video').forEach((v) => { v.dataset.qui = ''; vede.observe(v); });
 $$('.sfondo,.finestra video').forEach((v) => { v.dataset.solo = 1; vede.observe(v); });
 $$('img[data-src]').forEach((i) => new IntersectionObserver((l, o) => { const e = l[l.length - 1]; if (e.isIntersecting) { o.disconnect(); i.src = base + i.dataset.src; } }, { rootMargin: '100%' }).observe($('#v-cliente')));
 
-// the band of words runs, faster when one scrolls
-const corre = $('.corre'), nastro = { x: 0, v: 0, vista: true };
+// the band of words goes by slowly, always at the same pace (calm on purpose: scrolling never speeds anything up)
+const corre = $('.corre'), nastro = { x: 0, vista: true };
 new IntersectionObserver((l) => { const e = l[l.length - 1]; nastro.vista = e.isIntersecting; ciclo.sveglia(); }).observe(corre.parentElement);
-let ultimaY = scrollY;
 if (!FERMO) ciclo.aggiungi((dt) => {
   if (!nastro.vista) return false;
-  nastro.v += (0 - nastro.v) * Math.min(1, dt * 3); nastro.x -= (55 + nastro.v) * dt * (innerWidth / 1440 + 0.4); const l = corre.scrollWidth / 3; nastro.x = ((nastro.x % l) - l) % l;
+  nastro.x -= 26 * dt * (innerWidth / 1440 + 0.4); const l = corre.scrollWidth / 3; nastro.x = ((nastro.x % l) - l) % l;
   corre.style.transform = 'translate3d(' + nastro.x.toFixed(1) + 'px,0,0)'; return true;
 });
 
@@ -52,7 +51,7 @@ inc.addEventListener('input', incassa); incassa();
 // the piece that hangs at the end
 const fine = { el: fai(CAPI[5], 23, 1.15, false), a: 0, w: 0, vista: false }; $('.appeso').append(fine.el);
 if (!FERMO) ciclo.aggiungi((dt) => { if (!fine.vista) return false; fine.w += (-fine.a * 14 - fine.w * 0.7) * dt; fine.a += fine.w * dt; fine.el.style.transform = 'rotate(' + fine.a.toFixed(3) + 'deg)'; return Math.abs(fine.a) + Math.abs(fine.w) > 0.05; });
-new IntersectionObserver((l) => { const e = l[l.length - 1]; if (e.isIntersecting && !fine.vista) fine.w = 34; fine.vista = e.isIntersecting; ciclo.sveglia(); }, { threshold: 0.3 }).observe($('.carta-f'));
+new IntersectionObserver((l) => { const e = l[l.length - 1]; if (e.isIntersecting && !fine.vista) fine.w = 14; fine.vista = e.isIntersecting; ciclo.sveglia(); }, { threshold: 0.3 }).observe($('.carta-f'));
 $('.carta-f').addEventListener('pointermove', (e) => { fine.w += Math.max(-6, Math.min(6, e.movementX * 0.35)); ciclo.sveglia(); });
 
 // what comes into sight rises
@@ -68,13 +67,19 @@ addEventListener('keydown', (e) => { if (e.key === 'Escape') chiudi(); });
 
 const finestra = $('.finestra video'); let chiede = 0;
 function scorre() {
-  chiede = 0; const y = scrollY, d = y - ultimaY; ultimaY = y;
-  nastro.v = Math.max(-900, Math.min(900, nastro.v + d * 9)); if (Math.abs(d) > 1) rail.scossa(Math.max(-26, Math.min(26, d * 0.5)));
+  chiede = 0;
   rosa.scorri(); cli.scorri(); neg.scorri();
   let k = -1; sezioni.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * 0.45) k = i; }); voci.forEach((a, i) => a.classList.toggle('qui', i === k));
-  if (!FERMO) { const r = finestra.parentElement.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) finestra.style.setProperty('--z', (1.3 - 0.3 * Math.max(0, Math.min(1, 1 - r.top / innerHeight))).toFixed(3)); }
+  if (!FERMO) { const r = finestra.parentElement.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) finestra.style.setProperty('--z', (1.08 - 0.08 * Math.max(0, Math.min(1, 1 - r.top / innerHeight))).toFixed(3)); }
   ciclo.sveglia();
 }
+// a link to a far part of the page: a short fade and one is there, instead of the whole page rushing by
+addEventListener('click', (e) => {
+  const a = e.target.closest('a[href^="#"]'), q = a && a.hash.length > 1 && document.getElementById(a.hash.slice(1)); if (!q || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  if (FERMO || Math.abs(q.getBoundingClientRect().top) < innerHeight * 1.2) return;
+  e.preventDefault(); const c = $('main'); c.classList.add('va-via');
+  setTimeout(() => { history.pushState(null, '', a.hash); q.scrollIntoView({ behavior: 'instant' }); q.setAttribute('tabindex', '-1'); q.focus({ preventScroll: true }); c.classList.remove('va-via'); }, 260);
+});
 addEventListener('scroll', () => { if (!chiede) chiede = requestAnimationFrame(scorre); }, { passive: true });
 let largo = innerWidth, alto = innerHeight, tmp;
 addEventListener('resize', () => { if (innerWidth === largo && Math.abs(innerHeight - alto) < 130) return; largo = innerWidth; alto = innerHeight; clearTimeout(tmp); tmp = setTimeout(() => { rail.veste(); rosa.misura(); citta.misura(); cli.misura(); neg.misura(); scorre(); }, 120); });
