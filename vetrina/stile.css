@@ -15,6 +15,11 @@ button,input{font:inherit;color:inherit}
 button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
 button,a,input{-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:3px solid var(--pink);outline-offset:3px;border-radius:.5rem}
+/* the home is made to be touched and dragged: nothing on it gets selected, except the answers, the email address and the fields */
+.vetrina{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.vetrina :is(input,.qa details p,.scrivi a){-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+.vetrina :is(img,video,a){-webkit-user-drag:none}
+::selection{background:var(--mint200);color:var(--ink)}
 .nasc{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .salta{position:fixed;left:1rem;top:-6rem;z-index:200;background:#fff;padding:.8rem 1.2rem;border-radius:999px;font-weight:700}
 .salta:focus{top:1rem}
@@ -465,13 +470,13 @@ main{transition:opacity .25s ease}main.va-via{opacity:0}main :focus:not(:focus-v
 .val{display:flex;justify-content:space-between;align-items:center;padding:1.2em;border-top:max(.1em,.7px) solid var(--riga)}
 .val span{font-size:1.3em;font-weight:600;color:var(--t2)}.val b{font-size:1.5em}
 .corpo .btn-t+.btn-t,.prima-e+.btn-t{margin-top:1em}
-.notif{position:absolute;left:1em;right:1em;top:5.2em;z-index:6;display:flex;align-items:center;gap:1.1em;padding:1.3em 1.4em;border-radius:2.4em;background:rgba(248,248,246,.94);box-shadow:0 1em 3em -.4em rgba(15,34,38,.35)}
+.notif{position:absolute;left:1em;right:1em;top:5.2em;z-index:6;display:flex;align-items:center;gap:1.1em;padding:1.3em 1.4em;border-radius:2.4em;background:#F8F8F6;box-shadow:0 1em 3em -.4em rgba(15,34,38,.35)}
 .sc.su .notif{animation:arriva-t 5.2s .5s var(--ease) both}
 @keyframes arriva-t{0%,100%{opacity:0;transform:translateY(-9em)}11%,90%{opacity:1;transform:none}}
 .app-i{flex:none;display:grid;place-items:center;width:3.8em;height:3.8em;border-radius:.9em;background:var(--pine)}
 .app-i img{width:3em}
 .notif p{flex:1}
-.notif b,.notif p>span{display:block;font:600 1.5em/1.3 -apple-system,'DM Sans',sans-serif}
+.notif b,.notif p>span{display:block;letter-spacing:-.01em;font:600 1.5em/1.3 -apple-system,'DM Sans',sans-serif}
 .notif p>span{font-weight:400}
 .notif>small{align-self:flex-start;font-size:1.2em;color:var(--t2)}
 .chi{display:flex;align-items:center;gap:1.2em;padding:1em 2em 1.4em;border-bottom:max(.1em,.7px) solid var(--riga)}
