@@ -223,7 +223,7 @@ main{transition:opacity .25s ease}main.va-via{opacity:0}main :focus:not(:focus-v
 .stato{display:flex;justify-content:space-between;align-items:center;height:5.4em;padding:1.6em 2.8em 0 4em}
 .stato b{font:600 1.6em/1 -apple-system,'DM Sans',sans-serif}
 .sch .stato .ic{width:4.8em;height:1.4em;stroke-width:1.2}
-.testa{position:relative;z-index:2;background:var(--wash)}
+.testa-t{position:relative;z-index:2;background:var(--wash)}
 .riga-h{display:flex;align-items:center;gap:1.6em;min-height:5.4em;padding:.6em 2em 1.2em}
 .riga-h s{flex:1}
 .sch .riga-h .ic{width:2.2em;height:2.2em;stroke-width:1.6}
@@ -264,7 +264,7 @@ main{transition:opacity .25s ease}main.va-via{opacity:0}main :focus:not(:focus-v
 .su-foglio.on .velo{opacity:1}
 .su-foglio.on .foglio{transform:none}
 .alto-f{padding-top:1em;border-radius:2.4em 2.4em 0 0}
-.tira{display:block;width:3.8em;height:.4em;margin:0 auto 1.6em;border-radius:1em;background:#E1DDD2}
+.sch .tira{display:block;width:3.8em;height:.4em;margin:0 auto 1.6em;border-radius:1em;background:#E1DDD2}
 .tit-f{display:flex;align-items:center;justify-content:space-between}
 .tit-f b{font:800 1.8em/1.25 Poppins,sans-serif;letter-spacing:-.01em;text-transform:uppercase}
 .x-f,.tondo-x{display:grid;place-items:center}
@@ -484,7 +484,7 @@ main{transition:opacity .25s ease}main.va-via{opacity:0}main :focus:not(:focus-v
 .bolle p.io small{color:rgba(255,255,255,.7)}
 @keyframes bolla{0%{opacity:0;transform:translateY(1em)}}
 .bolle .scrive{letter-spacing:.2em;color:var(--t3)}
-.scrivi{position:absolute;inset:auto 0 8.6em;z-index:2;display:flex;gap:.9em;padding:1.1em 1.6em 1.2em;background:#fff;border-top:.1em solid var(--riga)}
+.scrivi-t{position:absolute;inset:auto 0 8.6em;z-index:2;display:flex;gap:.9em;padding:1.1em 1.6em 1.2em;background:#fff;border-top:.1em solid var(--riga)}
 .bozza{flex:1;text-align:left;min-width:0;height:4.6em;padding:0 1.6em;border:.1em solid #E1DDD2;border-radius:2.3em}
 .bozza span{display:block;overflow:hidden;font-size:1.5em;white-space:nowrap}
 .bozza.vuota{color:var(--t3)}
@@ -753,7 +753,7 @@ footer{padding:3.4rem 0 2rem}
 .tit{font-size:3.9rem}.tit2{font-size:3.2rem}.cfr{aspect-ratio:1.1}
 }
 /* not enough height for the word over the phone */
-@media (max-aspect-ratio:1/1) and (min-aspect-ratio:11/20){.quadro .tel{--tw:min(17rem,calc((100svh - 14.4rem)*.468))}.par.su{display:none}.prova,.specchio .prova{top:2rem}}
+@media (max-aspect-ratio:1/1) and (min-aspect-ratio:11/20){.quadro .tel{--tw:min(17rem,calc((100svh - 14.4rem)*.468))}.par.su{display:none}.prova,.specchio .prova{top:-.3rem}}
 /* a phone on its side: smaller, so that the five steps and their phone are whole */
 @media (min-aspect-ratio:1/1) and (max-height:560px){html{font-size:clamp(9px,1.35vw,11px)}.quadro{height:100%;min-height:0;max-height:none}.viaggio .fermo,.manifesto .fermo{min-height:0}.viaggio .fermo{padding:calc(var(--tb) + 1.2rem) var(--bordo) 1.2rem}.quadro .tel{--tw:calc((100svh - var(--tb) - 3.4rem)*.4684)}.parole{font-size:4.6rem}.poi{margin-top:1.2rem}.tb{padding:0 max(1.2rem,env(safe-area-inset-right)) 0 max(1.2rem,env(safe-area-inset-left))}:root{--bordo:max(4rem,env(safe-area-inset-left))}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}html{scroll-behavior:auto}}
