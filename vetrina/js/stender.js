@@ -74,9 +74,9 @@ export function stender({ $, $$, FERMO, ciclo }) {
     $('.v-entro').textContent = r + ' km'; scritta.classList.toggle('no', !ce); scritta.textContent = ce ? T.ce(k) : '';
     if (!ce) { const b = document.createElement('button'); b.type = 'button'; b.textContent = T.allarga(r, RAGGI[poi]); b.onclick = allarga; scritta.append(b); }
     salta(scritta);
-    const dove = $('.v-dove', tel), t = $('.tasto-t', tel); $('.spia', tel).classList.toggle('no', !ce);
+    const dove = $('.v-dove', tel), t = $('.btn-t', tel); $('.spia', tel).classList.toggle('no', !ce);
     dove.textContent = ce ? '' : T.nessuno(r); if (ce) { const b = document.createElement('b'); b.textContent = T.chi(k); dove.append(b, T.a(k)); }
-    t.textContent = ce ? T.prenota : T.piu; t.onclick = ce ? null : (e) => { e.preventDefault(); allarga(); };
+    $('.tx', t).textContent = ce ? T.prenota : T.piu; t.onclick = ce ? null : (e) => { e.preventDefault(); allarga(); };
   }
   $$('.caselle button').forEach((b) => b.addEventListener('click', () => {
     tocca(); const c = CAPI[S.capo], i = (S.capo + 1) % N;
